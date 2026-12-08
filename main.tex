@@ -1,0 +1,802 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,titlesec,caption}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=0.63in,vmargin=0.62in,columnsep=0.23in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Heat-Kernel Structure of the Volume-Free Hodge Supertrace: Degenerate Quadratic Form Factors, Vanishing On-Shell W3, and Bel-Robinson a4},
+  pdfauthor={Jouni Helminen}
+}
+
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\normalfont\normalsize\bfseries\centering}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt plus 1pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Riem}{\operatorname{Riem}}
+\newcommand{\gppn}{\gamma_{\mathrm{PPN}}}
+\newcommand{\Phid}{\Phi_{0,1}^{\Delta}}
+\newcommand{\Esix}{E_6}
+
+\begin{document}
+\raggedbottom
+
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\begin{center}
+  {\Large\bfseries Heat-Kernel Structure of the Volume-Free Hodge Supertrace:\\[2pt]
+   Degenerate Quadratic Form Factors, Vanishing On-Shell $W^3$, and Bel--Robinson $a_4$\par}
+  \vspace{7pt}
+  {\normalsize Jouni Helminen\par}
+  \vspace{2pt}
+  {\small\itshape Independent Researcher \quad (\href{mailto:jouni@helminen.co}{\texttt{jouni@helminen.co}})\par}
+  \vspace{2pt}
+  {\footnotesize December 7, 2026\par}
+\end{center}
+\vspace{4pt}
+\noindent\rule{\linewidth}{0.6pt}\vspace{4pt}
+\begin{quote}
+\small\noindent\textbf{Abstract.}\enspace
+We study the heat-kernel invariants and nonlocal quadratic curvature expansion
+of the volume-free Hodge--de~Rham supertrace
+$\Tr f(\tau\Delta_1) - D\Tr f(\tau\Delta_0)$ on smooth closed Riemannian
+$D$-manifolds ($D \ge 4$). First, canceling the $a_0$ volume term places the
+$O(h^2)$ Barvinsky--Vilkovisky curvature form factors automatically in the
+degenerate $G_{\mu\nu}F(\Box)R^{\mu\nu}$ class of nonlocal gravity
+($C_{\Ric}(\xi) + 2 C_R(\xi) = 0$, $\xi = \tau p^2$), keeping the linearized
+static potential ratio at its $D$-dimensional general-relativistic value
+$\gppn(k) = 1/(D-3)$ across all momenta and equating the scalaron and massive
+spin-$2$ Stelle-ghost masses ($m_0^2 = m_2^2 = 6/\tau$). Second, at six
+derivatives on Ricci-flat backgrounds, the surviving bundle terms reduce to
+$-\frac{1}{720}\int \Esix^{\Ric=0}$, eliminating the on-shell cubic Weyl
+invariant $a_3^{\mathrm{int}}$ in $D = 4, 5$ (an action-level helicity
+cancellation distinct from the two-loop quantum-gravity divergence, and
+automatically absent in all $D$ for even filters with $f'(0) = 0$). Third, in
+$D = 4$, an intertwining hyperk\"ahler isomorphism between $\Delta_1$ and
+$4\Delta_0$ renders the local supertrace density a pointwise total divergence
+whenever $W_+ = 0$ (or $W_- = 0$), forcing $a_k^{\mathrm{int}} = 0$ for all
+$k \ge 3$ and pinning $a_4^{\mathrm{int}}|_{\Ric=0}$ to the Bel--Robinson
+density $+\frac{1}{1008}\int |W_+^E|^2 |W_-^E|^2$ (independently checked by
+$O(y^8)$ geodesic Riemann-normal-coordinate recursion on Page's non-self-dual
+Taub--Bolt instanton), which implies helicity conservation
+$\mathcal{M}(++++) = 0$ for the classical functional; we also record the
+explicit $10$-derivative $a_5$ values on $S^4$, Eguchi--Hanson, and
+Schwarzschild. As a corollary, under Wick rotation the quartic Weyl coupling
+sign is controlled by $-\operatorname{sgn} f''(0)$: completely monotone kernels
+($f''(0) > 0$) yield negative couplings and a real timelike pole, whereas
+smooth even filters that are nonincreasing on $[0,\infty)$ with $f''(0) < 0$
+(including $e^{-u^2}$ and $(1 - c u^2)e^{-u^2}$ on $c < 0.8165$) eliminate
+real-axis poles, kill $a_5$, and yield the sign allowed by four-graviton
+positivity bounds. Throughout, the functional is treated as a classical
+nonlocal spectral action rather than a UV-complete quantum theory:
+Gaussian-type filters necessarily retain infinitely many complex-conjugate
+Lee--Wick poles, approach an ultralocal constant UV propagator, and place the
+single-species cutoff above the Planck scale ($M_{\mathrm{Pl}}^2\tau \le 0.0112$).
+\end{quote}
+\vspace{2pt}\noindent\rule{\linewidth}{0.6pt}\vspace{10pt}
+\end{@twocolumnfalse}
+}]
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+
+Spectral functionals of Laplace-type operators, from Sakharov's induced
+gravity~\cite{Sakharov1967,Visser2002} to the Chamseddine--Connes spectral
+action~\cite{ChamseddineConnes1997}, generate gravitational curvature
+invariants directly from heat-kernel asymptotics~\cite{Patodi1971,Gilkey1975,Vassilevich2003}.
+At quadratic order in curvature, generic heat traces produce both a leading
+volume term $a_0 \propto \Vol(M)$ and independent $R^2$ and $|W|^2$
+coefficients whose Stelle masses~\cite{Stelle1977,Stelle1978} split the
+spin-$0$ and spin-$2$ sectors, while at higher derivative order they generically
+populate all Ricci-flat cubic ($a_3$) and quartic ($a_4$) Weyl invariants.
+
+In infinite-derivative gravity (IDG), it is well known that aligning the
+quadratic curvature form factors into the single Einstein-tensor combination
+$G_{\mu\nu}F(\Box)R^{\mu\nu}$ (the $a(\Box) = c(\Box)$ condition of
+Krasnikov~\cite{Krasnikov1987}, Kuz'min~\cite{Kuzmin1989},
+Tomboulis~\cite{Tomboulis1997}, Biswas--Gerwick--Koivisto--Mazumdar~\cite{BGKM2012},
+and Modesto~\cite{Modesto2012}) eliminates the relative spin-$0$/spin-$2$
+splitting across all momenta. Separately, on self-dual / hyperk\"ahler
+$4$-manifolds, isospectrality between $1$-forms and scalar quartets on nonzero
+modes is a classic consequence of the Atiyah--Hitchin--Singer complex used in
+instanton determinant calculations~\cite{AtiyahHitchinSinger1978,HawkingPope1978,ChristensenDuff1979},
+and Bel--Robinson-only $W^4$ invariants appear as the helicity-conserving
+counterterm structure in supergravity~\cite{DeserKayStelle1977}.
+
+Here we show that a single purely bosonic combination---the volume-free
+Hodge--de~Rham supertrace
+$\Phid(\tau) := \Tr f(\tau\Delta_1) - D\Tr f(\tau\Delta_0)$---realizes all
+three structures simultaneously:
+\begin{enumerate}
+  \item \emph{Degenerate quadratic form factors (Theorem~\ref{thm:1}).}
+    Canceling $a_0$ automatically places the $O(h^2)$ nonlocal
+    Barvinsky--Vilkovisky--Codello--Zanusso form factors~\cite{BarvinskyVilkovisky1987,BarvinskyVilkovisky1990,CodelloZanusso2013}
+    in the $G_{\mu\nu}F(\Box)R^{\mu\nu}$ class ($C_{\Ric} + 2 C_R = 0$) in all
+    $D \ge 4$, keeping the linearized static potential ratio at its
+    $D$-dimensional general-relativistic value $\gppn(k) = 1/(D-3)$ and
+    equating the scalaron and massive spin-$2$ Stelle-ghost masses at
+    $m_0^2 = m_2^2 = 6/\tau$.
+  \item \emph{On-shell six-derivative cancellation (Theorem~\ref{thm:2}).}
+    On Ricci-flat $D$-manifolds, the bundle contribution to
+    $a_3^{\mathrm{int}}(\Delta_1 - D\Delta_0)$ equals
+    $-\frac{1}{720}\int \Esix^{\Ric=0}$, vanishing identically in $D = 4, 5$
+    by Lovelock's identity $I_1 = 2 I_2$.
+  \item \emph{Hyperk\"ahler intertwining and Bel--Robinson $a_4$ (Theorem~\ref{thm:3}).}
+    In $D = 4$, an explicit intertwining operator
+    $D = (d^*, \sqrt{2}\,P_+ d)$ between $\Delta_1$ and $4\Delta_0$ shows that
+    on any locally hyperk\"ahler ($W_+ = 0$, or $W_- = 0$) background the local
+    supertrace density is a pointwise total divergence for $k \neq 2$. Hence
+    $a_k^{\mathrm{int}} = 0$ for all $k \ge 3$, fixing $a_4^{\mathrm{int}}$ on
+    general Ricci-flat $4$-manifolds to the Bel--Robinson invariant
+    $+\frac{1}{1008}\int |W_+^E|^2 |W_-^E|^2$, which we cross-check
+    non-circularly on Page's non-self-dual Taub--Bolt instanton~\cite{Page1978}.
+  \item \emph{Quartic Weyl sign rule and UV limitations (Corollary~\ref{cor:1} and Proposition~\ref{prop:1}).}
+    Under Wick rotation, the resulting quartic Weyl couplings obey
+    $\tilde{\alpha}_1 = \tilde{\alpha}_2 = -\frac{M_4(f)\tau^2}{64512\pi^2}$,
+    so their sign is fixed by $-\operatorname{sgn} f''(0)$. Smooth even
+    nonincreasing-on-$[0,\infty)$ filters with $f''(0) < 0$ remove real-axis
+    poles and produce the sign allowed by positivity bounds, while
+    unavoidably retaining infinitely many complex-conjugate Lee--Wick poles and
+    an ultralocal UV propagator asymptote~\cite{KurkovLizziVassilevich2014}.
+\end{enumerate}
+
+Two scope clarifications apply throughout. First, canceling $a_0$ is a
+degree-of-freedom subtraction ($D - D\cdot 1 = 0$) in the bare classical
+functional; it does not address the radiative cosmological constant problem.
+Second, we treat $\Phid(\tau)$ as a \emph{classical nonlocal spectral
+functional} (where the quadratic form factors govern the linearized
+propagator). In a standard low-energy effective field theory (EFT) expansion,
+by contrast, local $R^2$, $|\Ric|^2$, and $R|W|^2$ terms are removable by
+perturbative field redefinitions, leaving $W^3$ and $W^4$ as the first
+on-shell vacuum invariants. Throughout we set $\hbar = c = 1$, use
+positive-semidefinite Riemannian Laplacians $\Delta_p = d d^* + d^* d \ge 0$
+with $R(S^4(1)) = +12$, and normalize the Euclidean action by
+$S_E = +\Phid = -\int\mathcal{L}_L$ (giving $a_1(\Delta_1 - 4\Delta_0) = -1$
+and attractive Einstein--Hilbert sign $M_{\mathrm{Pl}}^2/2 = F_1/(16\pi^2\tau) > 0$).
+
+% ============================================================================
+\section{Degenerate Quadratic Form Factors}\label{sec:thm1}
+% ============================================================================
+
+On a closed Riemannian $D$-manifold ($D \ge 3$), the small-$\tau$ heat trace of
+$\Delta_p$ expands as~\cite{Patodi1971,Gilkey1975,Vassilevich2003}
+\begin{equation}\label{eq:hk-exp}
+  \begin{aligned}
+    Z_p(\tau) &\sim (4\pi\tau)^{-D/2}\Bigl[a_0\Vol(M) + \tau a_1\!\int_M\!R\,dV_g\\
+    &\qquad + \tau^2 a_2 + \tau^3 a_3 + \cdots\Bigr],
+  \end{aligned}
+\end{equation}
+with $b_j := \binom{D-2j}{p-j}$ (zero outside $0 \le p - j \le D - 2j$),
+$a_0(D,p) = b_0$, $a_1(D,p) = \frac{1}{6}b_0 - b_1$, and
+$360\,a_2(D,p) = \int_M(c_R R^2 + c_{\Ric}|\Ric|^2 + c_{\Riem}|\Riem|^2)\,dV_g$,
+where
+\begin{equation}\label{eq:pg-riem}
+  \begin{aligned}
+    c_R &= 5 b_0 - 60 b_1 + 180 b_2, \\
+    c_{\Ric} &= -2 b_0 + 180 b_1 - 720 b_2, \\
+    c_{\Riem} &= 2 b_0 - 30 b_1 + 180 b_2.
+  \end{aligned}
+\end{equation}
+To examine static linearized perturbations around flat space, consider the
+isotropic metric
+$ds^2 = \sigma e^{2\alpha(\mathbf{x})}dt^2 + e^{-2\beta(\mathbf{x})}d\mathbf{x}^2$
+($\sigma = \pm 1$). Expanding a local quadratic density
+$\sqrt{|g|}(R + a_W|W|^2 + a_R R^2 + a_{G_4} G_4)$ ($D \ge 4$,
+$G_4 := |\Riem|^2 - 4|\Ric|^2 + R^2$) to $O(\alpha^2, \beta^2)$ eliminates
+the quadratic total divergence $G_4$; in Fourier space,
+$\widehat{R}_k = 2k^2\hat\alpha_k - 2(D-2)k^2\hat\beta_k$ and
+$|\widehat{W}_k|^2 = \frac{4(D-3)}{D-1}k^4(\hat\alpha_k + \hat\beta_k)^2$,
+yielding the quadratic Lagrangian
+\begin{equation}\label{eq:L-quad}
+  \begin{aligned}
+    \mathcal{L}_k^{(2)} &= (D-2)k^2\bigl[(D-3)\hat\beta_k^2 - 2\hat\alpha_k\hat\beta_k\bigr]\\
+    &\quad + 4a_R k^4\bigl[\hat\alpha_k - (D-2)\hat\beta_k\bigr]^2\\
+    &\quad + \frac{4(D-3)}{D-1}a_W k^4(\hat\alpha_k + \hat\beta_k)^2.
+  \end{aligned}
+\end{equation}
+Differentiating~\eqref{eq:L-quad} gives the $(\hat\alpha_k, \hat\beta_k)$
+Hessian component
+\begin{equation}\label{eq:Haa-genD}
+  H_{\alpha\alpha}(k) = \frac{8 k^4}{D-1}\bigl[(D-1)a_R + (D-3)a_W\bigr],
+\end{equation}
+and static potential ratio
+$\gppn(D,k) := \hat\beta_k/\hat\alpha_k = -H_{\alpha\beta}/H_{\beta\beta}$ obeying
+\begin{equation}\label{eq:gamma-genD}
+  \begin{aligned}
+    &\gppn(D,k) - \frac{1}{D-3}\\
+    &\quad = \frac{-4k^2(D-2)\bigl[(D-1)a_R + (D-3)a_W\bigr]}{(D-3)\,\mathcal{D}_D(k)},
+  \end{aligned}
+\end{equation}
+where
+$\mathcal{D}_D(k) := (D-1)(D-2)(D-3) + 4[(D-1)(D-2)^2 a_R + (D-3)a_W]k^2$.
+Here $\gppn = 1/(D-3)$ is the standard $D$-dimensional linearized GR
+(Tangherlini) value, which every Stelle-type action approaches as $k \to 0$.
+Holding $\gppn(D,k) = 1/(D-3)$ at all momenta is equivalent to the degeneracy
+condition $(D-1)a_R + (D-3)a_W = 0$ ($H_{\alpha\alpha} = 0$), which equates the
+spin-$0$ scalaron mass $m_0^2 = \frac{D-2}{4(D-1)a_R}$ and the massive spin-$2$
+Stelle-ghost mass $m_2^2 = -\frac{D-2}{4(D-3)a_W}$~\cite{Stelle1977,Stelle1978}.
+
+We call a spectral filter $f \in \mathcal{S}([0,\infty))$ \emph{admissible} if
+$F_1(f) := \int_0^\infty f(\lambda)\,d\lambda > 0$ and its even extension has
+integrable Fourier transform $\hat{f} \in L^1(\R)$ (covering both Laplace
+mixtures such as $e^{-\lambda}$ and Gaussian-type Schwartz filters).
+
+\begin{theorem}[Degenerate Quadratic Form Factors for Volume-Free Hodge Traces]\label{thm:1}
+For Hodge--de~Rham Laplacians $\Delta_p$ in any dimension $D \ge 4$ and degree
+$p \in \{0,\dots,D\}$:
+\begin{enumerate}
+  \item \emph{(Identity among Patodi's coefficients.)} Both $b_1$ and $b_2$
+    cancel identically in $2 c_R + c_{\Ric} + 2 c_{\Riem}$, leaving
+    \begin{equation}\label{eq:pg-lock}
+      2 c_R(D,p) + c_{\Ric}(D,p) + 2 c_{\Riem}(D,p) = 12\binom{D}{p},
+    \end{equation}
+    or, in the $(|W|^2, G_4, R^2)$ basis,
+    \begin{equation}\label{eq:weyl-lock}
+      (D - 1)c_{R^2}(D,p) + (D - 3)c_{W^2}(D,p) = 6(D - 1)\binom{D}{p}.
+    \end{equation}
+    Consequently, any volume-free combination ($\sum_p w_p\binom{D}{p} = 0$)
+    obeys $(D-1)a_R + (D-3)a_W = 0$, keeping $\gppn(D,k) = 1/(D-3)$ at $O(\tau)$
+    and equating the scalaron and massive spin-$2$ Stelle-ghost masses at
+    $m_0^2 = m_2^2 = 6/\tau$ (with
+    $a_W = -\frac{(D-2)\tau}{24(D-3)}$ and
+    $a_R = +\frac{(D-2)\tau}{24(D-1)}$
+    for $Z_1 - D Z_0$ normalized to $a_1 = -1$; Table~\ref{tab:genD}).
+  \item \emph{(Uniqueness in $D = 4$ and $O(h^2)$ nonlocal form-factor lock.)}
+    On any closed oriented $4$-manifold, Hodge duality ($Z_{4-p} = Z_p$) and
+    the McKean--Singer identity~\cite{McKeanSinger1967}
+    ($2 Z_0 - 2 Z_1 + Z_2 = \chi(M^4)$) reduce
+    $\operatorname{span}\{Z_0,\dots,Z_4\}$ to
+    $\operatorname{span}\{Z_0, Z_1, \chi\}$, so up to normalization and $\chi$
+    there is a single volume-free Hodge combination:
+    \begin{equation}\label{eq:ms-univ}
+      \begin{aligned}
+        Z_2(\tau) - 6 Z_0(\tau) &= 2\bigl(Z_1(\tau) - 4 Z_0(\tau)\bigr) + \chi,\\
+        Z_{\mathrm{KD}}(\tau) - 16 Z_0(\tau) &= 4\bigl(Z_1(\tau) - 4 Z_0(\tau)\bigr) + \chi.
+      \end{aligned}
+    \end{equation}
+    In the quadratic ($O(h^2)$) nonlocal Barvinsky--Vilkovisky curvature
+    expansion~\cite{BarvinskyVilkovisky1987,BarvinskyVilkovisky1990,CodelloZanusso2013}
+    of $\Phid = \Tr f(\tau\Delta_1) - D\Tr f(\tau\Delta_0)$ with any admissible
+    filter $f$, the nonlocal form factors obey
+    \begin{equation}\label{eq:bv-lock}
+      C_{\Ric}^{(f)}(\xi) + 2 C_R^{(f)}(\xi) = 0 \qquad (\xi = \tau p^2),
+    \end{equation}
+    placing the linearized action in the $G_{\mu\nu}F(\Box)R^{\mu\nu}$ class of
+    nonlocal gravity~\cite{Krasnikov1987,Kuzmin1989,Tomboulis1997,BGKM2012,Modesto2012}.
+    In $D = 4$, both $\gppn(k) = 1$ and the linearized Lense--Thirring ratio
+    $\mathcal{R}_{\mathrm{LT}}(k) := G_{\mathrm{GM}}/G_{\mathrm{GE}} = \frac{1+\gppn(k)}{2} = 1$
+    hold to all orders in $\tau k^2$ at $O(h^2)$, with inverse propagator factor
+    \begin{equation}\label{eq:Pf-general}
+      \begin{aligned}
+        \mathcal{P}_f(\xi) &= \frac{1}{F_1}\!\int_0^1\! g_f\bigl(\alpha(1-\alpha)\xi\bigr)\,d\alpha,\\
+        g_f(z) &:= \int_z^\infty\! f(\lambda)\,d\lambda + 2z f(z).
+      \end{aligned}
+    \end{equation}
+    For $f(\lambda) = e^{-\lambda}$,
+    $\mathcal{P}_{\exp}(\xi) = \frac{1}{2}(\xi+4){}_1F_1(1;\frac{3}{2};-\frac{\xi}{4}) - 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting~\eqref{eq:pg-riem} directly yields
+$2c_R + c_{\Ric} + 2c_{\Riem} = (10-2+4)b_0 + (-120+180-60)b_1 + (360-720+360)b_2 = 12 b_0$.
+Converting via $|W|^2 = |\Riem|^2 - \frac{4}{D-2}|\Ric|^2 + \frac{2}{(D-1)(D-2)}R^2$
+gives $c_{W^2} = \frac{D-2}{4(D-3)}(4c_{\Riem} + c_{\Ric})$ and
+$c_{R^2} = c_R + \frac{D}{4(D-1)}c_{\Ric} + \frac{1}{D-1}c_{\Riem}$, so
+$(D-1)c_{R^2} + (D-3)c_{W^2} = \frac{D-1}{2}(2c_R + c_{\Ric} + 2c_{\Riem}) = 6(D-1)b_0$.
+Evaluating $p = 0, 1$ gives $a_1(\Delta_1 - D\Delta_0) = -1$,
+$c_{W^2}(\Delta_1 - D\Delta_0) = \frac{15(D-2)}{D-3}$, and
+$c_{R^2}(\Delta_1 - D\Delta_0) = -\frac{15(D-2)}{D-1}$; dividing by $360 a_1 = -360$
+yields $a_W = -\frac{(D-2)\tau}{24(D-3)}$ and $a_R = +\frac{(D-2)\tau}{24(D-1)}$,
+hence $(D-1)a_R + (D-3)a_W = 0$ and $m_0^2 = m_2^2 = 6/\tau$ in every $D \ge 4$.
+In $D = 4$, $(a_0, 6a_1, c_W, c_E, c_{R^2})$ equals $(1,1,3,-1,5)$ for
+$p \in \{0,4\}$, $(4,-2,42,-64,10)$ for $p \in \{1,3\}$, and $(6,-6,78,54,10)$
+for $p = 2$ (checked directly from the $6\times 6$ Weitzenb\"ock operator on
+$\Lambda^2(\R^4)$ and against Ikeda--Taniguchi spectra~\cite{IkedaTaniguchi1978}),
+giving~\eqref{eq:ms-univ} from $Z_2 = 2 Z_1 - 2 Z_0 + \chi$.
+
+For~\eqref{eq:bv-lock}, the unshifted Barvinsky--Vilkovisky--Codello--Zanusso
+form factors~\cite{BarvinskyVilkovisky1990,CodelloZanusso2013} for
+$-\nabla^2 - E$ with bundle curvature $\Omega_{\mu\nu}$ are
+$f_{EE}(\xi) = \frac{1}{2}f_0(\xi)$,
+$f_{RE}(\xi) = \frac{1}{4}f_0(\xi) + \frac{f_0(\xi)-1}{2\xi}$, and
+$f_\Omega(\xi) = -\frac{f_0(\xi)-1}{2\xi}$, where
+$f_0(\xi) := \int_0^1 e^{-\alpha(1-\alpha)\xi}\,d\alpha = {}_1F_1(1;\frac{3}{2};-\frac{\xi}{4})$.
+For $\Delta_1 - D\Delta_0$, the universal scalar terms cancel, while
+$E_1 = -\Ric$, $\tr(E_1) = -R$, $\tr(E_1^2) = |\Ric|^2$, and at $O(h^2)$
+$\tr(\Omega_1^2) = -|\Riem|^2 \doteq R^2 - 4|\Ric|^2$ in every $D \ge 4$, leaving
+\begin{align*}
+  C_{\Ric}(\xi) &= f_{EE} - 4 f_\Omega = \frac{(\xi+4)f_0(\xi) - 4}{2\xi},\\
+  C_R(\xi) &= -f_{RE} + f_\Omega = -\frac{1}{2}C_{\Ric}(\xi).
+\end{align*}
+Because $C_{\Ric}|\Ric|^2 + C_R R^2 = C_{\Ric}\,G_{\mu\nu}R^{\mu\nu}$, both the
+static and gravitomagnetic $O(h^2)$ Hessians share the single factor
+$\mathcal{P}_{\exp}(\xi) = 1 + \xi C_{\Ric}(\xi) = \int_0^1(1 + 2\alpha(1-\alpha)\xi)e^{-\alpha(1-\alpha)\xi}d\alpha$.
+At $O(h^2)$ on flat space, expressing an admissible filter via its $L^1$
+Fourier representation $f(\lambda) = \frac{1}{2\pi}\int_\R \hat{f}(s)e^{is\lambda}ds$
+and integrating the bounded oscillatory factor
+$(1 + 2is\alpha(1-\alpha)\xi)e^{-is\alpha(1-\alpha)\xi}$ by parts against
+$\hat{f}(s)$ (with Fubini justified by $\hat{f}\in L^1(\R)$ and
+$\alpha(1-\alpha) \in [0,\frac{1}{4}]$) yields~\eqref{eq:Pf-general}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Quadratic curvature coefficients ($a_1 = -1$), Stelle mass degeneracy,
+and $D$-dimensional linearized GR static ratio $\gppn(D,k) = 1/(D-3)$ for
+$Z_1 - D Z_0$ across $D \ge 4$.}
+\label{tab:genD}
+\scriptsize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$D$ & $a_W/\tau$ & $a_R/\tau$ & $(D-1)a_R + (D-3)a_W$ & $\gppn(D,k)$ \\
+\midrule
+$4$ & $-1/12$ & $+1/36$ & $0$ & $+1$ \\
+$5$ & $-1/16$ & $+1/32$ & $0$ & $+1/2$ \\
+$6$ & $-1/18$ & $+1/30$ & $0$ & $+1/3$ \\
+$8$ & $-1/20$ & $+1/28$ & $0$ & $+1/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_ppn_and_w4_positivity.pdf}
+  \caption{\textbf{Linearized static ratio, real-axis inverse propagator, and quartic Weyl sign rule.}
+  \textbf{(a)}~Momentum-dependent static potential ratio $\gppn(k)$ from~\eqref{eq:gamma-genD}: all $4\mathrm{D}$ models obey $\gppn(0) = 1$ in the infrared ($k\sqrt{\tau} \ll 1$, so Solar-System deviations are $e^{-r/\sqrt{\tau}}$-suppressed for Planckian $\tau$). In the UV ($k\sqrt{\tau} \gtrsim 1$), volume-free $4\mathrm{D}$ Hodge--de~Rham stays constant at $1$ (versus $1/(D-3)$ in $D = 5, 6$), whereas $D = 4$ Spin-Dirac ($Z_{\mathrm{spin}} - 4 Z_0$) and Bianconi's entropic action both run to $1/3$ (with Bianconi's UV spin-$2$ tachyon at $k\sqrt{\tau} = \sqrt{6/5}$).
+  \textbf{(b)}~Inverse propagator $\mathcal{P}_f(\xi)$ on the real axis $\xi = \tau p^2 \in \R$: $e^{-\lambda}$ has a real timelike pole at $\xi_* = -2.7634$, whereas Gaussian $e^{-\lambda^2}$ ($c = 0$) and $f_{0.75}(u) = (1 - 0.75u^2)e^{-u^2}$ stay strictly positive on $\R$ until spacelike double-root onset at $c_{\mathrm{ghost}}^{\mathrm{global}} \approx 0.8165$ (illustrated by $f_{1.00}$).
+  \textbf{(c)}~Low-energy quartic Weyl couplings $(\tilde{\alpha}_1, \tilde{\alpha}_2)$ in units of $\tau^2/(32{,}256\pi^2)$: Bel--Robinson locking fixes $\tilde{\alpha}_1 = \tilde{\alpha}_2$ ($\mathcal{M}(++++) = 0$, versus minimal-scalar $11{:}1$); $e^{-\tau\Delta}$ ($M_4 = +1$) and the non-unitary Grassmann combination $16 W_E^{(0)} - W_E^{(\mathrm{KD})}$ (shown at $m = \tau^{-1/2}$) give negative couplings, whereas even nonincreasing filters with $f''(0) < 0$ (and $f_c$, $c \in [0, 0.8165)$) land in the positivity-allowed quadrant.}
+  \label{fig:ppn-w4}
+\end{figure*}
+
+\begin{remark}[Operator specificity and IR vs.\ UV behavior]\label{rem:hodge-spec}
+Equation~\eqref{eq:bv-lock} is specific to Hodge--de~Rham form Laplacians. For
+the squared $4\mathrm{D}$ Spin-Dirac operator $D_{\mathrm{spin}}^2$,
+$(c_W, c_{R^2}) = (-18, 0)$~\cite{Vassilevich2003}, so $Z_{\mathrm{spin}} - 4 Z_0$
+gives $(a_W, a_R) = (+\tau/12, +\tau/18)$ and
+$\gppn^{\mathrm{Dirac}}(k) = \frac{k^2\tau + 6}{3(k^2\tau + 2)}$.
+Similarly, Bianconi's $-\ln(1 - \tau\mathcal{R})$~\cite{Bianconi2025} gives
+$(a_W, a_R) = (\frac{5}{12}\tau, \frac{5}{18}\tau)$,
+$\gppn^{\mathrm{Bianconi}}(k) = \frac{5k^2\tau + 6}{3(5k^2\tau + 2)}$, and a
+spacelike spin-$2$ tachyon at $k\sqrt{\tau} = \sqrt{6/5}$. In both models
+$\gppn(0) = 1$ in the IR, so the $\gppn \to 1/3$ departure is purely a UV
+($k\sqrt{\tau} \gg 1$) effect (Fig.~\ref{fig:ppn-w4}(a)). For the exponential
+Hodge kernel $Z_1 - 4 Z_0$, conversely, $a_W = -\tau/12 < 0$ means the
+$m_2^2 = 6/\tau$ spin-$2$ pole at $O(\tau)$ is a massive Stelle ghost (shifting
+to $\xi_* = -2.7634$ in the all-orders BV form factor $\mathcal{P}_{\exp}(\xi)$).
+\end{remark}
+
+% ============================================================================
+\section{On-Shell Six-Derivative \texorpdfstring{$a_3$}{a\_3} and the \texorpdfstring{$6\mathrm{D}$}{6D} Euler Density}\label{sec:thm2}
+% ============================================================================
+
+At six derivatives ($a_3$), the integrated Ricci-flat curvature invariants are
+spanned by the two cubic Weyl contractions~\cite{Fulling1992}
+\begin{equation}\label{eq:I12-def}
+  \begin{aligned}
+    I_1 &:= W_{\mu\nu}{}^{\rho\sigma}W_{\rho\sigma}{}^{\alpha\beta}W_{\alpha\beta}{}^{\mu\nu},\\
+    I_2 &:= W_{\mu\rho\nu\sigma}W^{\rho\alpha\sigma\beta}W_\alpha{}^\mu{}_\beta{}^\nu.
+  \end{aligned}
+\end{equation}
+We emphasize that $a_3^{\mathrm{int}}$ is a classical/one-loop heat-kernel
+coefficient, wholly distinct from the two-loop Goroff--Sagnotti UV counterterm
+of quantized Einstein gravity~\cite{GoroffSagnotti1986}; its cancellation below
+is the heat-kernel manifestation of net helicity counting~\cite{Grisaru1977,ChristensenDuff1979}.
+
+\begin{theorem}[General-$D$ $6\mathrm{D}$-Euler Formula for $a_3^{\mathrm{int}}$]\label{thm:2}
+Let $a_3^{\mathrm{int}}(\Delta_p)$ be the integrated six-derivative heat-kernel
+coefficient of $\Delta_p$ on a closed Riemannian $D$-manifold ($D \ge 4$).
+\begin{enumerate}
+  \item On any Ricci-flat $D$-manifold ($\Ric = 0$),
+    \begin{equation}\label{eq:w3-euler6}
+      \begin{aligned}
+        &\bigl[a_3^{\mathrm{int}}(\Delta_1) - D\,a_3^{\mathrm{int}}(\Delta_0)\bigr]_{\Ric=0}\\
+        &\quad = -\frac{1}{180}\!\int_M\!(I_1 - 2I_2)\,dV_g
+        = -\frac{1}{720}\!\int_M\!\Esix^{\Ric=0}\,dV_g,
+      \end{aligned}
+    \end{equation}
+    where $\Esix^{\Ric=0} = 4(I_1 - 2I_2)$ is the Ricci-flat restriction of the
+    six-dimensional Euler density.
+  \item Because Lovelock's dimension identity $I_1 = 2I_2$ holds in $D = 4$ and
+    $D = 5$~\cite{Lovelock1971,Fulling1992}, $a_3^{\mathrm{int}}(\Delta_1 - D\Delta_0)|_{\Ric=0}$
+    vanishes identically in $D = 4, 5$ (in $D = 4$,
+    $15{,}120\,a_3^{\mathrm{int}}(\Delta_p) = \binom{4}{p}\int I_1$ for all $p$,
+    whereas Maxwell $\Delta_1 - 2\Delta_0$ and pure gravitons
+    $\Delta_{\mathrm{Lich}} - 2\Delta_1$ retain $+\frac{1}{7560}\int I_1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On a Ricci-flat manifold, integrating the contracted second Bianchi identity by
+parts gives $\int_M |\nabla W|^2 = \int_M (I_1 + 4I_2)$. In Gilkey's
+integrated $a_3$ formula~\cite{Gilkey1975,Vassilevich2003} for $-\nabla^2 - E$
+with bundle curvature $\Omega_{\mu\nu}$, the scalar part is proportional to
+bundle rank and cancels in $\Delta_1 - D\Delta_0$, while $E_1 = -\Ric = 0$.
+Using $\tr(\Omega_1^3) = I_2$,
+$\tr((\nabla\Omega_1)^2) = -|\nabla W|^2 \doteq -(I_1 + 4I_2)$, and
+$W^{\mu\nu\rho\sigma}\tr(\Omega_{1,\mu\nu}\Omega_{1,\rho\sigma}) = -I_1$, the
+surviving bundle terms in
+$360[a_3^{\mathrm{int}}(\Delta_1) - D a_3^{\mathrm{int}}(\Delta_0)]$ sum to
+\begin{align*}
+  &-12\tr(\Omega_1^3) - 4\tr((\nabla\Omega_1)^2) + 6\,W\!\cdot\!\tr(\Omega_1^2)\\
+  &\qquad = -12I_2 + 4(I_1 + 4I_2) - 6I_1
+  = -2(I_1 - 2I_2),
+\end{align*}
+proving~\eqref{eq:w3-euler6}. For $\Delta_0$, the same integration by parts
+reduces $45{,}360\,a_3^{\mathrm{int}}(\Delta_0) = \int(17 I_1 - 28 I_2)$ to
+$3\int I_1$ when $I_1 = 2I_2$, giving $a_3^{\mathrm{int}}(\Delta_0) = \frac{1}{15120}\int I_1$;
+combining with~\eqref{eq:ms-univ} and
+$15{,}120\,a_3^{\mathrm{int}}(\Delta_{\mathrm{Lich}}) = 10\int I_1$~\cite{Vassilevich2003}
+yields Part~(2).
+\end{proof}
+
+Two remarks clarify the scope of Theorem~\ref{thm:2}. First, because $a_3$
+enters the spectral action with moment $M_3(f) = -f'(0)$, the entire
+six-derivative term drops out automatically in \emph{all} dimensions for any
+even filter ($f'(0) = 0$); Theorem~\ref{thm:2} is therefore nontrivial
+specifically for non-even Laplace-mixture filters such as $e^{-\tau\Delta}$.
+Second, retaining $O(\Ric)$ terms off-shell in $D = 4$ gives
+$a_3^{\mathrm{int}}(\Delta_1 - 4\Delta_0) = -\frac{1}{180}\int R|W|^2 + O(\Ric^2)$
+($+\frac{\tau^2}{180}R|W|^2$ after normalizing by $a_1 = -1$). In an EFT
+treatment, this term is removed by the conformal field redefinition
+$g_{\mu\nu} \mapsto (1 - \frac{\tau^2}{180}|W|^2)g_{\mu\nu}$, which leaves the
+null-geodesic shadow radius, eikonal quasinormal frequencies, and surface
+gravity of vacuum Schwarzschild unchanged at $O(\tau^2)$ by conformal
+invariance.
+
+% ============================================================================
+\section{Hyperk\"ahler Intertwining, Bel--Robinson \texorpdfstring{$a_4$}{a\_4}, and \texorpdfstring{$a_5$}{a\_5}}\label{sec:thm3}
+% ============================================================================
+
+On any smooth boundaryless Ricci-flat Riemannian $4$-manifold, integration by
+parts and $\Box W \sim W\cdot W$ reduce all parity-even eight-derivative
+invariants to the two-dimensional basis~\cite{Fulling1992,AmsterdamskiBerkinOConnor1989,Avramidi1991,vandeVen1998}
+($\widetilde{W}_{\mu\nu\rho\sigma} := \frac{1}{2}\epsilon_{\mu\nu}{}^{\alpha\beta}W_{\alpha\beta\rho\sigma}$):
+\begin{equation}\label{eq:W4-basis}
+  \begin{aligned}
+    \mathcal{C}_{+,E} &:= (W_E^2)^2 = (|W_+^E|^2 + |W_-^E|^2)^2,\\
+    \mathcal{C}_{-,E} &:= (W_E\widetilde{W}_E)^2 = (|W_+^E|^2 - |W_-^E|^2)^2.
+  \end{aligned}
+\end{equation}
+On Ricci-flat $4$-manifolds, the Bel--Robinson combination
+$\mathcal{C}_{+,E} - \mathcal{C}_{-,E} = 4 |W_+^E|^2 |W_-^E|^2$ is the unique
+parity-even $W^4$ density vanishing on all self-dual and anti-self-dual
+backgrounds, famously appearing as the helicity-conserving counterterm in
+supergravity~\cite{DeserKayStelle1977}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig2_taub_bolt_and_a345.pdf}
+  \caption{\textbf{Non-self-dual Page Taub--Bolt cross-check and higher-derivative $a_3, a_4, a_5$ ratios.}
+  \textbf{(a)}~Weyl curvature densities $|W_+^E(r)|^2 = \frac{243}{2(r+1)^6}$, $|W_-^E(r)|^2 = \frac{3}{2(r-1)^6}$, and Bel--Robinson integrand $\frac{1}{1008}|W_+^E|^2|W_-^E|^2$ on Page's smooth non-self-dual Taub--Bolt instanton ($M = \frac{5}{4}N$, $N = 1$): anti-self-dual curvature dominates near the bolt $r = 2N$ while self-dual curvature dominates asymptotically, crossing at $r \approx 2.85N$ ($\int\mathcal{C}_-/\int\mathcal{C}_+ = 0.4824$).
+  \textbf{(b)}~Exact ratio $a_k^{\mathrm{int}}(\Delta_1)/[4 a_k^{\mathrm{int}}(\Delta_0)]$ for $k = 3, 4, 5$: hyperk\"ahler Eguchi--Hanson stays locked at $1$ for all $k \ge 3$; $a_3$ locks at $1$ across all geometries; Bel--Robinson breaks degeneracy at $a_4$ on Taub--Bolt ($1.923$) and Schwarzschild ($119/44 = 2.705$); and the $10$-derivative Schwarzschild residual ($1657/898 = 1.845$) drops out of the spectral action for any even filter ($M_5 = 0$).}
+  \label{fig:taub-a345}
+\end{figure*}
+
+\begin{theorem}[Hyperk\"ahler Intertwining, Bel--Robinson $a_4$, and $a_5$]\label{thm:3}
+On any smooth, boundaryless oriented Ricci-flat Riemannian $4$-manifold $(M^4, g)$:
+\begin{enumerate}
+  \item \emph{(Hyperk\"ahler vanishing for all $k \ge 3$.)}
+    Whenever $M^4$ is locally hyperk\"ahler ($W_+ = 0$, or reversing
+    orientation $W_- = 0$), the local heat-kernel supertrace density
+    $a_k(\Delta_1; x) - 4 a_k(\Delta_0; x)$ is a pointwise total divergence for
+    every $k \neq 2$. Consequently, on any compact or asymptotically locally
+    Euclidean/flat hyperk\"ahler $4$-manifold with sufficient decay,
+    \begin{equation}\label{eq:hk-vanish}
+      a_k^{\mathrm{int}}(\Delta_1 - 4\Delta_0)\Big|_{W_\pm = 0} = 0
+      \qquad (\forall\,k \ge 3),
+    \end{equation}
+    which in particular enforces $c_+ + c_- = 0$ at $k = 4$.
+  \item \emph{(Bel--Robinson $a_4$ invariant.)} The integrated
+    eight-derivative coefficients
+    $a_4^{\mathrm{int}}(\Delta_p)|_{\Ric=0} = \int_M(c_{+,p}\mathcal{C}_{+,E} + c_{-,p}\mathcal{C}_{-,E})\,dV_g$
+    take the rational values of Table~\ref{tab:w4-filters} (satisfying
+    McKean--Singer $2 c_0 - 2 c_1 + c_2 = 0$), fixing the unique (mod~$\chi$)
+    volume-free $4\mathrm{D}$ Hodge trace to the Bel--Robinson density
+    \begin{equation}\label{eq:a4-br}
+      \begin{aligned}
+        a_4^{\mathrm{int}}(\Delta_1 - 4\Delta_0)\Big|_{\Ric=0}
+        &= +\frac{1}{4032}\!\int_M\!(\mathcal{C}_{+,E} - \mathcal{C}_{-,E})\,dV_g \\
+        &= +\frac{1}{1008}\!\int_M\!|W_+^E|^2 |W_-^E|^2\,dV_g.
+      \end{aligned}
+    \end{equation}
+  \item \emph{(Explicit $10$-derivative $a_5$ values.)} At $k = 5$,
+    $a_5^{\mathrm{int}}(\Delta_1 - 4\Delta_0)$ vanishes on Eguchi--Hanson
+    ($a^6\!\int_a^\infty r^3 a_5(\Delta_0)\,dr = -\frac{28672}{70785}$,
+    $\Delta_1 = -\frac{114688}{70785} = 4\Delta_0$), while on Euclidean
+    Schwarzschild ($\Delta_0 = -\frac{449}{4573800}$,
+    $\Delta_1 = -\frac{1657}{2286900}$) it retains the nonzero residual
+    \begin{equation}\label{eq:a5-schw}
+      (2M)^7\!\int_{2M}^\infty\! r^2\,a_5(\Delta_1 - 4\Delta_0)\,dr
+      = -\frac{23}{69{,}300} \neq 0,
+    \end{equation}
+    which drops out of the action for any even filter ($M_5 = -f'''(0) = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), recall the Atiyah--Hitchin--Singer complex~\cite{AtiyahHitchinSinger1978,HawkingPope1978,ChristensenDuff1979}.
+Let $P_+ = \frac{1}{2}(1 + \star)$ project $\Lambda^2 \to \Lambda^2_+$, set
+$d_+ := P_+ d$, and define the first-order elliptic operator
+\begin{equation}\label{eq:ahs-D}
+  D := (d^*,\; \sqrt{2}\,d_+) : \Omega^1(M) \longrightarrow \Omega^0(M) \oplus \Omega^2_+(M),
+\end{equation}
+with formal adjoint $D^*(f, \omega_+) = df + \sqrt{2}\,d^*\omega_+$. On a
+$4$-manifold, $d^* = -\star d\star$ and $\star^2 = (-1)^k$ on $k$-forms, so
+$d^*\star d\alpha = -\star d(\star^2 d\alpha) = -\star d^2\alpha = 0$
+pointwise on $\Omega^1$. Hence
+$D^* D = d d^* + 2 d^* P_+ d = d d^* + d^*(1+\star)d = \Delta_1$ pointwise.
+For $D D^*$ on $\Omega^0 \oplus \Omega^2_+$, the off-diagonal blocks vanish
+($d^* d^* = 0$, $P_+ d^2 = 0$), the scalar block is $d^* d = \Delta_0$, and on
+any $\omega_+ \in \Omega^2_+$ ($\star\omega_+ = \omega_+$) we have
+$d^* d \omega_+ = -\star d\star d\omega_+ = \star d(-\star d\omega_+) = \star d d^*\omega_+$,
+whence $2 P_+ d d^*\omega_+ = (1+\star)d d^*\omega_+ = (d d^* + d^* d)\omega_+ = \Delta_2\omega_+$.
+Thus $D D^* = \Delta_0 \oplus \Delta_2|_{\Omega^2_+}$ pointwise on any oriented
+Riemannian $4$-manifold.
+
+Now suppose $(M^4, g)$ is Ricci-flat and anti-self-dual ($W_+ = 0$, holonomy in
+$\mathrm{SU}(2)_-$). By the Weitzenb\"ock formula on $\Lambda^2_+$~\cite{AtiyahHitchinSinger1978},
+$\Delta_2|_{\Lambda^2_+} = \nabla^*\nabla - 2 W_+ + \frac{R}{3} = \nabla^*\nabla$,
+and $\Lambda^2_+$ admits a parallel orthonormal frame
+$(\omega_I, \omega_J, \omega_K)$ ($\nabla\omega_a = 0$), trivializing
+$\Delta_2|_{\Omega^2_+} \cong \Delta_0 \otimes I_3$ and hence
+$D D^* \cong 4\Delta_0$. Because $D(D^* D) = (D D^*)D$, the heat kernels
+satisfy the intertwining identity $D e^{-\tau D^* D} = e^{-\tau D D^*} D$.
+Differentiating the pointwise supertrace density
+$\sigma(\tau, x) := \tr K_{D^*D}(\tau; x, x) - \tr K_{DD^*}(\tau; x, x)$ in
+$\tau$ gives
+\begin{align*}
+  \partial_\tau \sigma(\tau, x)
+  &= -\tr\bigl[(D^* D e^{-\tau D^* D})(x,x)\\
+  &\qquad\quad - (D D^* e^{-\tau D D^*})(x,x)\bigr]
+  = -\nabla_\mu J^\mu(\tau, x),
+\end{align*}
+a pointwise total divergence (as in the local supersymmetric proof of
+McKean--Singer). Expanding both sides in powers of $\tau^{k-2}$ shows that
+$(k-2)[a_k(\Delta_1; x) - 4 a_k(\Delta_0; x)]$ is an exact divergence for every
+$k \ge 0$, so $a_k(\Delta_1; x) - 4 a_k(\Delta_0; x)$ is a total divergence for
+every $k \neq 2$. Integrating over any compact hyperk\"ahler manifold (e.g.\
+$K3$, where $a_2^{\mathrm{int}}$ reproduces $b_1 - 4 b_0 = -4$) or any ALE/ALF
+hyperk\"ahler background whose curvature decays fast enough for the boundary
+flux of $J^\mu$ to vanish (including Eguchi--Hanson and Taub--NUT) yields
+$a_k^{\mathrm{int}} = 0$ for all $k \ge 3$. Reversing orientation replaces
+$P_+$ by $P_-$ and gives the identical result for $W_- = 0$.
+
+For~(2), the scalar values $(c_{+,0}, c_{-,0}) = (\frac{11}{302400}, -\frac{1}{302400})$
+agree with the published general $a_4$ formulas~\cite{AmsterdamskiBerkinOConnor1989,Avramidi1991,vandeVen1998}.
+Evaluating the geodesic Riemann-normal-coordinate (RNC) DeWitt recursion to
+$O(y^8)$ across $S^4(1)$ (benchmarking against Ikeda--Taniguchi
+spectra~\cite{IkedaTaniguchi1978}), Euclidean Schwarzschild
+($W\widetilde{W} = 0$, fixing $c_{+,p}$), and hyperk\"ahler Eguchi--Hanson and
+Taub--NUT (fixing $c_{+,p} + c_{-,p}$) determines every entry of
+Table~\ref{tab:w4-filters}, reproducing massive Proca ($\Delta_1 - \Delta_0$)
+$18{:}13$, gauge-fixed Maxwell ($\Delta_1 - 2\Delta_0$) $97{:}77$, and
+McKean--Singer $2 c_0 - 2 c_1 + c_2 = 0$, while
+$c_{+,1} - 4c_{+,0} = +\frac{1}{4032}$ and
+$c_{-,1} - 4c_{-,0} = -\frac{1}{4032}$ yield~\eqref{eq:a4-br}.
+
+As a non-circular overdetermined test where neither $W_+$ nor $W_-$ vanishes
+nor equals the other, we evaluate the $O(y^8)$ RNC DeWitt recursion directly
+on Page's smooth boundaryless non-self-dual Taub--Bolt instanton~\cite{Page1978}
+($M = \frac{5}{4}N$, $r \in [2N,\infty)$,
+$|W_+^E|^2 = 24(\frac{9}{4}N)^2/(r+N)^6$,
+$|W_-^E|^2 = 24(\frac{1}{4}N)^2/(r-N)^6$; Fig.~\ref{fig:taub-a345}(a)), where
+$\int\mathcal{C}_{-,E}/\int\mathcal{C}_{+,E} = 0.48242$ and
+$\int_2^\infty (r^2 - 1)|W_+^E|^2|W_-^E|^2\,dr = -\frac{6975}{256} + \frac{25515}{1024}\ln 3$.
+Direct $14$-point Gauss--Legendre quadrature of the live RNC recursion confirms
+$a_1 = 0$, $a_3^{\mathrm{int}}(\Delta_1 - 4\Delta_0) = 0$, and the Bel--Robinson
+integral in~\eqref{eq:a4-br} to relative accuracy $4.9\times 10^{-7}$ in double
+precision (reproducible in under $5\,\mathrm{s}$ via \texttt{verify\_letter.py}).
+
+For~(3), extending the geodesic RNC recursion to $O(y^{10})$ with exact
+modular rational reconstruction yields
+$a_5(\Delta_0, \Delta_1, \Delta_2) = (\frac{358}{3465}, \frac{244}{3465}, -\frac{76}{1155})$
+on $S^4(1)$ (McKean--Singer sum $0$), exact integrated cancellation on
+Eguchi--Hanson, and the Schwarzschild residual~\eqref{eq:a5-schw}
+(Fig.~\ref{fig:taub-a345}(b)).
+\end{proof}
+
+% ============================================================================
+\section{Quartic Weyl Sign Rule and UV Limitations}\label{sec:cor1}
+% ============================================================================
+
+For an admissible spectral filter $f(\tau\Delta)$ in the Euclidean action
+$S_E = +\Phid = -\int\mathcal{L}_L$, the $k$-th heat coefficient enters with
+moment $M_k(f) := (-1)^{k-2} f^{(k-2)}(0)$ ($k \ge 2$; in particular
+$M_3 = -f'(0)$, $M_4 = f''(0)$, $M_5 = -f'''(0)$), while the Einstein--Hilbert
+term ($a_1 = -1$) fixes $M_{\mathrm{Pl}}^2/2 = F_1(f)/(16\pi^2\tau)$. Under
+Wick rotation to $(-,+,+,+)$, $\mathcal{C}_{+,E} = +\mathcal{C}_{+,L}$ and
+$\mathcal{C}_{-,E} = -\mathcal{C}_{-,L}$. Writing the quartic Weyl Lagrangian
+as $\mathcal{L}_{W^4} = \tilde{\alpha}_1\,\mathcal{C}_{+,L} + \tilde{\alpha}_2\,\mathcal{C}_{-,L}$
+and expanding $g_{\mu\nu} = \eta_{\mu\nu} + \frac{2}{M_{\mathrm{Pl}}} h_{\mu\nu}$
+with unit-norm TT polarizations gives the tree-level forward amplitudes
+\begin{equation}\label{eq:w4-amps}
+  \begin{aligned}
+    \mathcal{M}_{\mathrm{fwd}}(\oplus,\oplus) &= \frac{16 s^4\tilde{\alpha}_1}{M_{\mathrm{Pl}}^4},
+    \quad
+    \mathcal{M}_{\mathrm{fwd}}(\oplus,\otimes) = \frac{16 s^4\tilde{\alpha}_2}{M_{\mathrm{Pl}}^4},\\
+    \mathcal{M}(++++) &= \frac{16 s^4(\tilde{\alpha}_1 - \tilde{\alpha}_2)}{M_{\mathrm{Pl}}^4}.
+  \end{aligned}
+\end{equation}
+
+\begin{corollary}[Quartic Weyl Sign Rule and Even Nonincreasing Filters]\label{cor:1}
+Under Wick rotation of Theorem~\ref{thm:3} with $S_E = +\Phid = -\int\mathcal{L}_L$:
+\begin{enumerate}
+  \item For every admissible spectral filter $f$,
+    \begin{equation}\label{eq:w4-flip}
+      \tilde{\alpha}_1(f) = \tilde{\alpha}_2(f)
+      = -\frac{M_4(f)\,\tau^2}{64{,}512\,\pi^2},
+      \qquad
+      \mathcal{M}(++++) = 0,
+    \end{equation}
+    with normalization-independent ratio
+    $c_4(f) := \tilde{\alpha}_1(f)/(M_{\mathrm{Pl}}^2/2) = -\frac{M_4(f)\,\tau^3}{4032\,F_1(f)}$;
+    hence $\operatorname{sgn}\tilde{\alpha}_{1,2}(f) = -\operatorname{sgn} f''(0)$.
+  \item Every completely monotone Laplace mixture
+    $f(\lambda) = \int_0^\infty w(s)e^{-s\lambda}ds$ ($w \ge 0$, including
+    $e^{-\tau\Delta}$, which also carries a real timelike pole at
+    $\xi_* = -2.7634$) has $M_4 = f''(0) > 0$ and therefore yields
+    $\tilde{\alpha}_1 = \tilde{\alpha}_2 < 0$, violating four-graviton
+    positivity bounds~\cite{Adams2006,GruzinovKleban2007,CaronHuot2023}.
+  \item Conversely, for every smooth, even, admissible filter $f$ that is
+    nonincreasing on $[0,\infty)$ with $f''(0) < 0$ (such as the Gaussian
+    $f_0(u) = e^{-u^2}$): (i)~$\mathcal{P}_f(\xi) > 0$ on the entire real axis
+    $\xi \in \R$ (no real timelike poles and no real spacelike tachyons),
+    (ii)~$M_3 = M_5 = 0$ removes $a_3$ and $a_5$ identically, and
+    (iii)~$\tilde{\alpha}_1 = \tilde{\alpha}_2 > 0$ has the sign allowed by
+    positivity bounds.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Expanding $\Tr f(\tau\Delta) \sim \sum_{k\ge 0}(4\pi)^{-2}\tau^{k-2}M_k(f)\,a_k$
+at $k = 4$ gives $\tilde{\alpha}_1 = -\frac{M_4\tau^2}{16\pi^2}c_+$ and
+$\tilde{\alpha}_2 = +\frac{M_4\tau^2}{16\pi^2}c_- = \tilde{\alpha}_1$ under
+$\mathcal{C}_{-,E} = -\mathcal{C}_{-,L}$, proving~(1) and~(2). For~(3),
+$g_f(z) = \int_z^\infty f(\lambda)\,d\lambda + 2zf(z) > 0$ trivially for
+$z \ge 0$; for $z = -y < 0$, evenness and monotonicity on $[0,\infty)$ give
+$A := \int_0^y f \ge y f(y) =: B$ and $C := \int_y^\infty f \ge 0$, so
+$g_f(-y) = 2(A - B) + C > 0$ for all $y > 0$, forcing $\mathcal{P}_f(\xi) > 0$
+for all $\xi \in \R$ by~\eqref{eq:Pf-general}.
+\end{proof}
+
+\begin{proposition}[Sign-Changing Perturbation Window $f_c$]\label{prop:1}
+For the one-parameter polynomial-Gaussian deformation
+$f_c(u) := (1 - c u^2)e^{-u^2}$ ($F_1 = \frac{\sqrt{\pi}}{2}(1 - \frac{c}{2})$,
+$M_3 = M_5 = 0$, $M_4 = -2(1+c)$), numerical root-finding on
+$g_{f_c}(z) = F_1\operatorname{erfc}(z) + [2z(1 - c z^2) - \frac{c}{2}z]e^{-z^2}$
+shows that $\mathcal{P}_{f_c}(\xi) > 0$ remains strictly positive on all of
+$\R$ throughout $c \in [0, c_{\mathrm{ghost}}^{\mathrm{global}})$, where a
+spacelike double root first develops at
+$(c_{\mathrm{ghost}}^{\mathrm{global}}, \xi) \approx (0.81648, +8.2255)$
+(preceding the timelike threshold at $c \approx 1.6526$;
+Fig.~\ref{fig:ppn-w4}(b,c), Table~\ref{tab:w4-filters}). On this window,
+$\tilde{\alpha}_1 = \tilde{\alpha}_2 = +\frac{\tau^2(1+c)}{32256\pi^2} > 0$
+and $c_4(f_c) = +\frac{\tau^3(1+c)}{1008\sqrt{\pi}(1 - c/2)} > 0$.
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Exact $4\mathrm{D}$ Ricci-flat $a_4$ coefficients ($c_+, c_-$) across
+Hodge degrees and Lorentzian $W^4$ coupling signs on $\Phid = \Delta_1 - 4\Delta_0$
+($\mathcal{M}(++++) = 0$).}
+\label{tab:w4-filters}
+\scriptsize
+\renewcommand{\arraystretch}{1.52}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lcc|lcc@{}}
+\toprule
+\textbf{Op.} & $c_+$ & $c_-$ & \textbf{Filter / Action} & $M_4$ & $\tilde{\alpha}_{1,2}$ \\
+\midrule
+$\Delta_0$ & $\frac{11}{302400}$ & $-\frac{1}{302400}$ & $e^{-\tau\Delta}$ ($w{\ge}0$) & $+1$ & $-\frac{\tau^2}{64512\pi^2}$ \\[3pt]
+$\Delta_1$ & $\frac{17}{43200}$ & $-\frac{79}{302400}$ & Grassm.\ $\mathrm{KD}{+}16$ & --- & $-\frac{1}{32256\pi^2 m^4}$ \\[3pt]
+$\Delta_2$ & $\frac{1}{1400}$ & $-\frac{13}{25200}$ & \textbf{Gauss $e^{-\tau^2\Delta^2}$} & $\mathbf{-2}$ & $\mathbf{+\frac{\tau^2}{32256\pi^2}}$ \\[3pt]
+$\mathbf{\Phid}$ & $\mathbf{+\frac{1}{4032}}$ & $\mathbf{-\frac{1}{4032}}$ & \textbf{$f_c$, $c{<}0.8165$} & $\mathbf{-2(1{+}c)}$ & $\mathbf{+\frac{\tau^2(1+c)}{32256\pi^2}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[One-loop spin-statistics contrast]\label{rem:spin-stat}
+Integrating out unitary massive matter fields of spin $\le 1$ at one loop
+produces positive $W^4$ couplings inside the positivity-allowed
+island~\cite{CheungRemmen2017,BernKosmopoulosZhiboedov2021} (for example, a
+minimal real scalar yields $\tilde{\alpha}_1/\tilde{\alpha}_2 = 11 > 0$). By
+contrast, the formal one-loop combination $16 W_E^{(0)} - W_E^{(\mathrm{KD})}$
+(with IR mass $m > 0$ and $a_4 = -4 a_4(\Phid)$) gives negative couplings
+$\tilde{\alpha}_1 = \tilde{\alpha}_2 = -\frac{1}{32256\pi^2 m^4} < 0$ precisely
+because assigning Grassmann statistics to integer-spin K\"ahler--Dirac
+differential forms violates the spin--statistics theorem.
+\end{remark}
+
+\begin{remark}[UV limitations]\label{rem:uv-caveat}
+Corollary~\ref{cor:1} shows only that the low-energy $W^4$ coefficients have
+the sign allowed by positivity bounds (which in $4\mathrm{D}$ gravity also
+involve IR-regulated smeared impact-parameter dispersion~\cite{CaronHuot2023});
+choosing $f''(0) < 0$ does not construct a UV-complete quantum gravity theory.
+Three sharp UV obstructions remain for Gaussian-type filters $f_c$:
+\begin{enumerate}
+  \item \emph{Infinite tower of complex poles.} For large positive $\xi$,
+    $\mathcal{P}_{f_c}(\xi) \sim \frac{2}{F_1\xi}\int_0^\infty g_{f_c}(z)\,dz = \frac{6 F_2}{F_1\xi}$
+    (equal to $\frac{6}{\sqrt{\pi}\xi}$ at $c = 0$, where
+    $F_2 = \int_0^\infty \lambda f(\lambda)\,d\lambda = \frac{1-c}{2}$).
+    Because $\mathcal{P}_{f_0}(\xi)$ is an entire function of order $2$ with
+    $1/\xi$ decay along the positive real ray, Hadamard factorization forces
+    infinitely many complex-conjugate Lee--Wick
+    zeros~\cite{LeeWick1969,AnselmiPiva2017} and $e^{+\tau^2|s|^2}$ growth
+    along imaginary rays, violating polynomial boundedness.
+  \item \emph{Ultralocal UV propagator.} Since $\xi\mathcal{P}_{f_0}(\xi) \to 6/\sqrt{\pi}$
+    as $\xi \to +\infty$, the Euclidean graviton propagator approaches the
+    nonzero constant $\frac{\sqrt{\pi}\tau}{6}$ at high momentum rather than
+    decaying as $1/k^2$ (the spectral-action non-propagation phenomenon noted
+    by Kurkov--Lizzi--Vassilevich~\cite{KurkovLizziVassilevich2014}).
+  \item \emph{Trans-Planckian single-species cutoff.} In single-species
+    normalization, $M_{\mathrm{Pl}}^2\tau = \frac{\sqrt{\pi}(1 - c/2)}{16\pi^2} \le 0.0112$,
+    placing $\tau^{-1/2}$ above $M_{\mathrm{Pl}}$; a weak-coupling EFT
+    hierarchy $\tau^{-1/2} \ll M_{\mathrm{Pl}}$ requires a large species count
+    or overall rescaling (with $c_4(f_c)$ remaining the normalization-invariant
+    observable).
+\end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{Reproducibility and Open Problems}\label{sec:outlook}
+% ============================================================================
+
+Every symbolic derivation, all-$D$ Patodi and Barvinsky--Vilkovisky check,
+random algebraic Lovelock $I_1 = 2I_2$ test, live $O(y^8)$ geodesic RNC DeWitt
+recursion on Page's Taub--Bolt instanton, $a_5$ rational check, and numerical
+propagator root calculation in this paper is reproduced by the standalone
+Python script \texttt{verify\_letter.py} distributed alongside the manuscript
+(running cleanly in under $10\,\mathrm{s}$ with zero warnings).
+
+Three concrete mathematical-physics questions remain open. First, can the
+volume-free Hodge supertrace $\Delta_1 - 4\Delta_0$---which mimics a
+supersymmetric spectrum ($a_0 = 0$, on-shell $a_3 = 0$, Bel--Robinson $a_4$,
+$\mathcal{M}(++++) = 0$) using bosonic differential forms alone---be realized
+from a genuinely unitary underlying QFT or gauge-fixed topological system
+without spin--statistics violation? Second, can non-Gaussian filters (such as
+rational or meromorphic cutoffs with finitely many complex poles) resolve both
+the infinite Lee--Wick tower and the constant UV propagator asymptote of
+Remark~\ref{rem:uv-caveat} while keeping $f''(0) < 0$? Third, given the
+explicit Bel--Robinson $a_4$ coefficient in Theorem~\ref{thm:3}, computing the
+exact leading $O(\tau^3)$ shifts to black-hole quasinormal modes, shadows, and
+tidal Love numbers (where electric--magnetic duality of $|W_+|^2|W_-|^2$
+enforces strong eikonal constraints) provides a concrete classical target for
+follow-up work.
+
+{\scriptsize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{1.2pt plus 0.4pt}%
+  \setlength{\parskip}{0pt}%
+}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+}
+
+\end{document}

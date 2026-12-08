@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this preprint or verification code, please cite the Zenodo record below."
+title: "Heat-Kernel Structure of the Volume-Free Hodge Supertrace: Degenerate Quadratic Form Factors, Vanishing On-Shell W^3, and Bel-Robinson a_4"
+authors:
+  - family-names: "Helminen"
+    given-names: "Jouni"
+date-released: "2026-12-07"
+version: "1.0.0"
+doi: "10.5281/zenodo.24953107"
+url: "https://zenodo.org/records/24953107"
